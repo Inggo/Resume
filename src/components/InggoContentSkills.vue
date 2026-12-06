@@ -30,12 +30,11 @@
                   <li v-for="(subitem, k) in item.subitems" :key="k">
                     <div v-if="typeof subitem == 'object'">
                       <span class="subitem-description">{{ subitem.description }}</span>
-                      <span
-                        v-if="subitem.date || subitem.venue"
+                      <template v-if="subitem.date || subitem.venue">{{ ' ' }}<span
                         class="subitem-date-venue"
                       >held on
-                        <span v-if="subitem.date">{{ subitem.date }}</span><span v-if="subitem.venue"> @ {{ subitem.venue }}</span></span>
-                      <span v-if="subitem.role" class="subitem-role">({{ subitem.role }})</span>.
+                        <span v-if="subitem.date">{{ subitem.date }}</span><span v-if="subitem.venue"> @ {{ subitem.venue }}</span></span></template>
+                      <template v-if="subitem.role">{{ ' ' }}<span class="subitem-role">({{ subitem.role }})</span></template>.
                     </div>
                     <span v-else>{{ subitem }}</span>
                   </li>
