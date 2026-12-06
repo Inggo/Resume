@@ -3,17 +3,17 @@
     "category": "Web Development & Systems Architecture",
     "items": [
       "Has an excellent understanding of HTML, CSS, and Javascript/Typescript.",
-      "Highly proficient in the PHP web programming language.",
+      "Highly proficient in PHP; also builds back-ends in Go, Python, and Rust.",
       "Familiar with SQL syntax and can work with MySQL, SQLite, and MS SQL.",
       "Adept in working with PHP frameworks, especially Symfony and Laravel.",
-      "Develops and maintains websites using WordPress.",
+      "Develops and maintains websites using WordPress; builds themes and plugins for WordPress.",
       "Familiar with responsive website design and applies current best practices.",
       "Well-versed in version control systems such as Git and Subversion.",
       "Knows front-end Javascript frameworks such as Vue, Angular, and React.",
       "Has working experience using static site builders such as Astro, Hugo, and Nuxt.",
-      "Adapts to front-end CSS frameworks; regularly uses Tailwind & Bootstrap.",
+      "Adapts to project-specific front-end CSS frameworks; regularly uses Tailwind & Bootstrap.",
       "Knows Markdown and able to learn different formatting syntaxes.",
-      "Knows his way with the Unix terminal and can build and maintain web servers.",
+      "Knows his way with the Unix terminal and can build, configure, and maintain web servers including Nginx and Apache.",
       "Can learn any front-end or back-end framework in a short time frame.",
       "Familiar with various software architecture concepts and patterns, such as Domain-driven Design (DDD), Model-View-Controller (MVC), Model-View-ViewModel (MVVM), etc. and applies the most appropriate after careful study of product requirements.",
       "Has led and managed dev teams and is familiar with Agile methodology.",
@@ -23,7 +23,7 @@
   {
     "category": "Programming",
     "items": [
-      "Proficient in Python, Java, C#, C++, C, and Ruby programming languages.",
+      "Proficient in Python, Java, C#, C++, C, Ruby, Go, and Rust programming languages.",
       "Knowledgeable in procedural, functional, and SOLID object-oriented programming.",
       "Develops native Android applications using Kotlin and Android Studio.",
       "Understands and has experience coding in assembly language.",
@@ -31,7 +31,7 @@
       "Can write Bash (Unix), batch (MS-DOS), and PowerShell scripts for task automation, deployment, data synchronization, and continuous integration.",
       "Writes scripts for ArcGIS to simplify and automate tasks including spatial analysis and layouting.",
       "Able to write custom Scripts and Add-ons using Javascript for Google Sheets, Chromium browser, and Firefox used in various applications.",
-      "Develops code modifications (mods) for Unreal Engine and Unity games."
+      "Develops code modifications (mods) for Unreal Engine, Unity, and other game engines."
     ]
   },
   {
@@ -41,10 +41,12 @@
       "Proficient in using image editing including Adobe Photoshop, GIMP, and Krita.",
       "Knows how to edit videos and has experience using Non-Linear Editors such as Adobe Premiere and DaVinci Resolve.",
       "Has certification in Geographic Information Systems (GIS) fundamentals and can operate GIS software, namely ArcGIS.",
-      "Uses 3D Modelling Software, specifically Blender, to create and edit meshes, apply materials or textures, do basic skeleton rigging, and basic texture editing.",
-      "",
+      "Uses 3D Modelling Software, specifically Blender, to create and edit meshes, apply and edit materials and textures, rig skeletons, and create animations.",
+      "Creates 3D model and sprite modifications (mods) for Unreal Engine, Unity, and other game engines.",
       "Can build desktop computers using custom manufacturer parts.",
-      "Can touch-type; encodes with excellent speed and accuracy."
+      "Can touch-type; encodes with excellent speed and accuracy.",
+      "Can disassemble and repair mobile devices; has basic soldering skills.",
+      "Programs single-board computers (e.g., Raspberry Pi) and microcontrollers such as the ESP32 to perform various tasks."
     ]
   },
   {
@@ -194,6 +196,11 @@
         "description": "Has sales experience, particularly on artist conventions, and has sold his original works as a crocheter on:",
         "subitems": [
           {
+            "description": "Komiket Quezon City",
+            "date": "September 2026",
+            "venue": "Elements @ Centris, Quezon City."
+          },
+          {
             "description": "Patrons of the Arts “Hayop at Halaman”",
             "date": "February 2026",
             "venue": "Elements @ Centris, Quezon City."
@@ -235,7 +242,7 @@
           }
         ]
       },
-      "Knows basic accounting, product costing/pricing, and risk assessment; and applies the knowledge to maximize potential profitability on the above events as well as on other art markets of his life partner."
+      "Knows accounting, product costing/pricing, and risk assessment; and applies the knowledge to maximize potential profitability on the above events as well as on other art markets of his life partner."
     ]
   }
 ]
