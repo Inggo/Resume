@@ -25,13 +25,15 @@ export default {
       },
       isVisible(now) {
         if (now) {
+          this.$store.commit("claimFaceMedia", this.$.uid);
           this.$store.commit("setBgImage", this.bgImage);
           this.$store.commit("setGalleryImages", this.activeImages || []);
           this.startBg();
         } else {
           this.stopBg();
-          this.$store.commit("setBgImage", null);
-          this.$store.commit("setGalleryImages", []);
+          // Watchers of the incoming and outgoing faces run in component
+          // order, so the incoming face may already have set its images.
+          this.$store.commit("releaseFaceMedia", this.$.uid);
         }
       },
     },

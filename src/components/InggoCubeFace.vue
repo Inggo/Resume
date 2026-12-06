@@ -13,17 +13,28 @@
       ref="container"
     >
       <div class="face-contents">
-        <a v-if="showZoom" class="show-zoom" @click="toggleZoom">
-          <span class="icon"><AppIcon name="zoom-in" /></span>
-        </a>
-        <a
-          v-if="isVisible && hasGalleryImages"
-          class="show-gallery"
-          title="View images"
-          @click="openGallery"
-        >
-          <span class="icon"><AppIcon name="photo" /></span>
-        </a>
+        <!-- On mobile the buttons leave the (3D-transformed) cube and pin to
+             the top-right of the viewport; on desktop they stay on the face.
+             Teleported into .app-container (not body) so the gallery and
+             zoom modal, which live in the same stacking context, cover them. -->
+        <Teleport to=".app-container" defer :disabled="!isMobile">
+          <div
+            v-if="!overlayOpen && (!isMobile || isVisible)"
+            :class="{ 'face-actions': true, 'is-mobile': isMobile }"
+          >
+            <a
+              v-if="isVisible && hasGalleryImages"
+              class="show-gallery"
+              title="View images"
+              @click="openGallery"
+            >
+              <span class="icon"><AppIcon name="photo" /></span>
+            </a>
+            <a v-if="showZoom" class="show-zoom" title="Zoom" @click="toggleZoom">
+              <span class="icon"><AppIcon name="zoom-in" /></span>
+            </a>
+          </div>
+        </Teleport>
         <transition name="fade">
           <component
             ref="contents"
@@ -80,6 +91,18 @@ export default {
       default: () => ({ faceClass: 'front', showCover: false }),
     },
   },
+  data() {
+    return { isMobile: false, mobileQuery: null };
+  },
+  mounted() {
+    // Mirrors the stylesheet's breakpoint: desktop is min-width 601 AND min-height 601.
+    this.mobileQuery = window.matchMedia('(max-width: 600px), (max-height: 600px)');
+    this.isMobile = this.mobileQuery.matches;
+    this.mobileQuery.addEventListener('change', this.onMobileChange);
+  },
+  beforeUnmount() {
+    this.mobileQuery?.removeEventListener('change', this.onMobileChange);
+  },
   computed: {
     currentView() { return 'content-' + this.faceID; },
     faceClass() {
@@ -92,10 +115,12 @@ export default {
     faceContents() { return this.$store.state.faceContents[this.face.faceClass]; },
     content() { return this.faceContents.content; },
     modalActive() { return this.$store.state.modalContents; },
+    overlayOpen() { return !!this.modalActive || this.$store.state.galleryActive; },
     showZoom() { return this.$store.state.faceContents[this.face.faceClass].showZoom; },
     hasGalleryImages() { return this.$store.state.galleryImages.length > 0; },
   },
   methods: {
+    onMobileChange(e) { this.isMobile = e.matches; },
     contentDisplayed(payload) { this.$emit('face-loaded', payload); },
     toggleZoom() { this.$store.commit('setModal', this.$refs.contents.$el.innerHTML); },
     openGallery() { this.$store.commit('openGallery'); },

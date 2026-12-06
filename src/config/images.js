@@ -14,7 +14,7 @@ export default {
   // ─── Right face ────────────────────────────────────────────────────────────
   portfolio: {
     // Freelance Works (latest)
-    "GS2PreOrder Proof of Concept": [
+    GS2PreOrder: [
       "portfolio/gs2preorder-proof-of-concept",
       "portfolio/gs2preorder-proof-of-concept-2",
     ],

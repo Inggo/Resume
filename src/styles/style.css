@@ -443,18 +443,6 @@ h2 {
   }
 }
 
-#work h2,
-#skills h2,
-#portfolio h2 {
-  padding-right: 2rem;
-}
-@media only screen and (min-width: 601px) and (min-height: 601px) {
-  #work h2,
-  #skills h2,
-  #portfolio h2 {
-    padding-right: 0.25rem;
-  }
-}
 @media only screen and (min-width: 601px) and (min-height: 601px) {
   #work .face-cover h2,
   #skills .face-cover h2,
@@ -971,7 +959,12 @@ footer {
 .modal-contents {
   max-width: 45rem;
   margin: 0 auto;
-  padding: 1.5rem 1.5rem 3.5rem;
+  /* Top padding clears the fixed unzoom button on small screens. */
+  padding: 5rem 1.5rem calc(3.5rem + env(safe-area-inset-bottom));
+}
+/* Wide enough that the unzoom button sits in the margin beside the text. */
+@media only screen and (min-width: 900px) {
+  .modal-contents { padding-top: 1.5rem; }
 }
 .modal-contents ul,
 .modal-contents li {
@@ -1031,44 +1024,6 @@ footer {
     margin-left: 7rem;
     border-left: 1px solid #9974aa;
   }
-}
-
-.show-zoom {
-  top: 0.333rem;
-  right: 0.333rem;
-  cursor: zoom-in;
-}
-
-.hide-zoom {
-  bottom: 1rem;
-  right: 2rem;
-  cursor: zoom-out;
-}
-
-.hide-zoom,
-.show-zoom {
-  opacity: 1;
-  position: fixed;
-  width: 2rem;
-  height: 2rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #280339;
-  color: #280339;
-  background: #fff;
-  border-radius: 0.5rem;
-  z-index: 11;
-  background: linear-gradient(
-    to bottom right,
-    rgba(255, 176, 170, 0.15),
-    rgba(40, 3, 57, 0.15)
-  );
-}
-.hide-zoom .icon,
-.show-zoom .icon {
-  font-size: 1.5rem;
-  line-height: 1;
 }
 
 @media only screen and (min-width: 601px) and (min-height: 601px) {
@@ -1760,33 +1715,24 @@ footer {
    active portfolio item's background images into a foreground viewer.
    ------------------------------------------------------------------ */
 
-/* Trigger button — same 2rem-square shell as .show-zoom so the pair
-   reads as siblings. Positioned immediately to its left. */
-.show-gallery {
+/* Zoom + gallery triggers. On desktop they sit in the face's top-right
+   corner (fixed inside the transformed face, so relative to it); on mobile
+   they're teleported out of the cube and pinned to the viewport. Their
+   look comes from the shared overlay-button rule below. */
+.face-actions {
   position: fixed;
-  top: 0.333rem;
-  right: calc(0.333rem + 2rem + 0.333rem);
-  cursor: zoom-in;
-  opacity: 1;
-  width: 2rem;
-  height: 2rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #280339;
-  color: #280339;
-  border-radius: 0.5rem;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
   z-index: 11;
-  background: linear-gradient(
-    to bottom right,
-    rgba(255, 176, 170, 0.15),
-    rgba(40, 3, 57, 0.15)
-  );
 }
-.show-gallery .icon {
-  font-size: 1.5rem;
-  line-height: 1;
+.face-actions.is-mobile {
+  top: 1rem;
+  right: 1rem;
+  z-index: 12;
 }
+.show-zoom { cursor: zoom-in; }
 
 /* Foreground overlay. The stage is a full-bleed scrollable canvas so the
    image can render at its natural 1:1 size (and beyond when zoomed) and
@@ -1869,87 +1815,140 @@ footer {
 .zoom-text-enter-from,
 .zoom-text-leave-to { opacity: 0; }
 
-/* Toolbar in the top-right: zoom out, 1:1, zoom in, close. Sits above
-   the stage so it stays visible while panning. */
-.gallery-toolbar {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 22;
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-}
-.gallery-btn {
-  width: 2.25rem;
-  height: 2.25rem;
+/* ------------------------------------------------------------------
+   Overlay controls (zoom/gallery triggers, gallery toolbar/nav, unzoom). They share the cream
+   and maroon look of the face controls so every button in the app looks
+   the same. Sizes follow the face controls: 3.25rem touch targets on
+   small screens, 2.5rem on desktop.
+   ------------------------------------------------------------------ */
+.show-zoom,
+.show-gallery,
+.hide-zoom,
+.gallery-btn,
+.gallery-nav {
+  --overlay-btn: 3.25rem;
+  width: var(--overlay-btn);
+  height: var(--overlay-btn);
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  font-size: 1.25rem;
+  border: 2px solid #aa4139;
+  border-radius: 1rem;
+  background: rgb(255, 223.4, 221);
+  color: #8c2f5e;
+  font-size: 1.5rem;
   line-height: 1;
+  cursor: pointer;
+  opacity: 1; /* links default to 0.667 site-wide */
+  box-shadow: 0 0.25rem 0.75rem rgba(40, 3, 57, 0.3);
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
 }
-.gallery-btn:hover { background: rgba(0, 0, 0, 0.6); }
+.show-zoom:hover,
+.show-gallery:hover,
+.hide-zoom:hover,
+.gallery-btn:hover,
+.gallery-nav:hover {
+  background: #fff;
+  color: #69113e;
+}
+.show-zoom:active,
+.show-gallery:active,
+.hide-zoom:active,
+.gallery-btn:active {
+  transform: scale(0.94);
+}
+.show-zoom .icon,
+.show-gallery .icon,
+.hide-zoom .icon,
+.gallery-nav .icon {
+  color: inherit;
+  display: inline-flex;
+}
+@media only screen and (min-width: 601px) and (min-height: 601px) {
+  .show-zoom,
+  .show-gallery,
+  .hide-zoom,
+  .gallery-btn,
+  .gallery-nav {
+    --overlay-btn: 2.5rem;
+    border-radius: 0.75rem;
+    font-size: 1.25rem;
+  }
+}
+
+/* Unzoom sits where the zoom button was opened from (top-right). */
+.hide-zoom {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  cursor: zoom-out;
+}
+
+/* Gallery toolbar in the top-right: zoom out, 1:1, zoom in, close.
+   Sits above the stage so it stays visible while panning. */
+.gallery-toolbar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
 .gallery-btn--text {
-  /* Fixed width sized for "200%" / "1000%" so the button never resizes
-     as the percentage changes between images. */
-  width: 3.5rem;
+  /* Fixed width sized for "1000%" so the button never resizes as the
+     percentage changes between images. */
+  width: calc(var(--overlay-btn) + 1rem);
   padding: 0 0.25rem;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: bold;
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
 }
-/* .hide-gallery just inherits .gallery-btn — kept for the markup’s sake. */
-.hide-gallery { color: #fff; }
+/* Close stands apart from the zoom group. */
+.hide-gallery {
+  margin-left: 0.5rem;
+  background: #8c2f5e;
+  border-color: #69113e;
+  color: #fff;
+}
+.hide-gallery:hover {
+  background: #69113e;
+  color: #fff;
+}
 
 .gallery-nav {
   position: fixed;
   top: 50%;
-  transform: translateY(-50%);
-  width: 3rem;
-  height: 3rem;
-  padding: 0;
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  margin-top: calc(var(--overlay-btn) / -2);
   border-radius: 999px;
-  cursor: pointer;
-  z-index: 21;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
+  z-index: 2;
 }
-.gallery-nav:hover { background: rgba(0, 0, 0, 0.6); }
 .gallery-nav--prev { left: 1rem; }
 .gallery-nav--next { right: 1rem; }
-.gallery-nav .icon { color: #fff; }
 
 .gallery-counter {
   position: fixed;
-  bottom: 1.25rem;
-  left: 0;
-  right: 0;
-  text-align: center;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(40, 3, 57, 0.75);
   color: #fff;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
-  z-index: 21;
+  font-variant-numeric: tabular-nums;
+  z-index: 2;
   pointer-events: none;
 }
 
-@media only screen and (max-width: 600px) {
-  .gallery-canvas { padding: 3.5rem 0.5rem 3rem; }
-  .gallery-nav { width: 2.5rem; height: 2.5rem; font-size: 1.25rem; }
-  .gallery-nav--prev { left: 0.25rem; }
-  .gallery-nav--next { right: 0.25rem; }
-  .gallery-toolbar { top: 0.5rem; right: 0.5rem; }
-  .gallery-btn { width: 2rem; height: 2rem; font-size: 1.1rem; }
+@media only screen and (max-width: 600px), only screen and (max-height: 600px) {
+  .gallery-canvas { padding: 5rem 0.5rem 4rem; }
+  .gallery-nav--prev { left: 0.5rem; }
+  .gallery-nav--next { right: 0.5rem; }
+  .gallery-toolbar { gap: 0.375rem; }
+  .hide-gallery { margin-left: 0.25rem; }
 }

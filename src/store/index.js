@@ -23,6 +23,9 @@ export const store = createStore({
     // backgroundImage mixin; powers the show-gallery button visibility and
     // the gallery overlay contents.
     galleryImages: [],
+    // Which face content component last claimed bgImage/galleryImages, so a
+    // face that is turning away can't wipe what the incoming face just set.
+    faceMediaOwner: null,
     galleryActive: false,
     galleryIndex: 0,
   }),
@@ -50,6 +53,19 @@ export const store = createStore({
       state.galleryIndex = 0;
       // If we no longer have images to show, force the overlay closed.
       if (state.galleryImages.length === 0) state.galleryActive = false;
+    },
+    // Called by the face that is leaving. Clears background and gallery
+    // only if no other face has claimed them since.
+    releaseFaceMedia(state, owner) {
+      if (state.faceMediaOwner !== owner) return;
+      state.faceMediaOwner = null;
+      state.bgImage = null;
+      state.galleryImages = [];
+      state.galleryIndex = 0;
+      state.galleryActive = false;
+    },
+    claimFaceMedia(state, owner) {
+      state.faceMediaOwner = owner;
     },
     openGallery(state) {
       if (state.galleryImages.length === 0) return;
