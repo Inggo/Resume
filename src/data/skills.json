@@ -242,6 +242,91 @@
           }
         ]
       },
+      {
+        "description": "Has also manned tables or booths for other artists or merchants at:",
+        "subitems": [
+          {
+            "description": "PlannerCon “Page One”",
+            "date": "November 2026",
+            "venue": "SPACE at One Ayala, Makati City"
+          },
+          {
+            "description": "PlannerCon “Analog Days”",
+            "date": "May 2026",
+            "venue": "Bayanihan Center, Pasig City"
+          },
+          {
+            "description": "StickerCon “Women’s Month”",
+            "date": "March 2026",
+            "venue": "Elements @ Centris, Quezon City"
+          },
+          {
+            "description": "Flower Market",
+            "date": "February 2026",
+            "venue": "Jungle Base Grounds, San Fernando, Pampanga"
+          },
+          {
+            "description": "PlannerCon “Notes to November”",
+            "date": "November 2025",
+            "venue": "Bayanihan Center, Pasig City"
+          },
+          {
+            "description": "Patrons of the Arts",
+            "date": "November 2025",
+            "venue": "Baguio Convention and Cultural Center, Baguio City"
+          },
+          {
+            "description": "Patrons of the Arts “Originals”",
+            "date": "July 2025",
+            "venue": "SPACE at One Ayala, Makati City"
+          },
+          {
+            "description": "PlannerCon “Dear Summer”",
+            "date": "May 2025",
+            "venue": "Bayanihan Center, Pasig City"
+          },
+          {
+            "description": "Jess & Pat’s",
+            "date": "May 2025",
+            "venue": "Maginhawa St., Quezon City"
+          },
+          {
+            "description": "Patrons of the Arts “Women’s Month”",
+            "date": "March 2025",
+            "venue": "Elements @ Centris, Quezon City"
+          },
+          {
+            "description": "ELBIKON",
+            "date": "February 2025",
+            "venue": "Baker Hall, UP Los Baños, Los Baños, Laguna"
+          },
+          {
+            "description": "PlannerCon “Ready, Set, Plan!”",
+            "date": "November 2024",
+            "venue": "Whitespace Manila, Makati City"
+          },
+          {
+            "description": "Patrons of the Arts “Fall”",
+            "date": "September 2024",
+            "venue": "Elements @ Centris, Quezon City"
+          },
+          {
+            "description": "PlannerCon “Destash to Restash”",
+            "date": "June 2024",
+            "venue": "Whitespace Manila, Makati City"
+          },
+          {
+            "description": "PlannerCon",
+            "date": "November 2023",
+            "venue": "Whitespace Manila, Makati City"
+          },
+          {
+            "description": "PaperCon",
+            "date": "September 2023",
+            "venue": "Elements @ Centris, Quezon City"
+          }
+        ]
+      },
       "Knows accounting, product costing/pricing, and risk assessment; and applies the knowledge to maximize potential profitability on the above events as well as on other art markets of his life partner."
     ]
   }

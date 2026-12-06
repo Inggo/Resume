@@ -3,19 +3,19 @@
     "category": "Freelance Works",
     "items": [
       {
-        "name": "GS2PreOrder Proof of Concept",
-        "subtitle": "Go-Powered Pre-Order website backed by Google Sheets",
-        "description": "Pre-order storefront for small sellers that uses Google Sheet as its product catalog and order database.",
+        "name": "GS2PreOrder",
+        "subtitle": "Go-Powered ordering website backed by Google Sheets",
+        "description": "Ordering storefront for small sellers that uses Google Sheet as its product catalog and order database.",
         "link": "https://preorder.nyo.me/",
         "role": "Designer and Full-Stack Developer",
         "responsibilities": [
           "Designed and developed the storefront and Go backend from the ground up.",
           "Integrated Google Sheets as a seller-friendly back office for products, promos, and orders.",
-          "Set up hosting and deployment for the live proof of concept."
+          "Provides hosting and deployment."
         ],
         "features": [
           "Product catalog, categories, and pricing managed directly from Google Sheets.",
-          "Pre-order cart with promos, estimated totals, and order number confirmation.",
+          "Shopping cart with promos, estimated totals, and order number confirmation.",
           "Customer contact form with email, Instagram, or mobile contact preference.",
           "Lightweight, responsive front-end that caters to all modern browsers and devices."
         ],
